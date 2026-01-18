@@ -93,9 +93,17 @@ def generate_launch_description():
         executable='joint8_ctrl.py',
         output='screen'
     )
+    
+    node_cartesian_controller = Node(
+        package='piper',
+        executable='piper_cartesian_controller',
+        output='screen'
+    )
+
 
     ld = LaunchDescription()
-
+    
+    ld.add_action(node_cartesian_controller)
     ld.add_action(close_evt1)
     ld.add_action(close_evt2)
     ld.add_action(node_gripper_mirror_controller)
